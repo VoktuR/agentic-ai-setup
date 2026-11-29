@@ -44,8 +44,19 @@
       "Read(**/application-local.yml)",
       "Read(**/application-local.properties)",
       "Read(~/.m2/settings.xml)",
-      "Read(~/.kube/config)"
+      "Read(~/.kube/config)",
+      "Read(~/.ssh/**)"
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws"
+      ]
+    },
+    "excludedCommands": ["docker ps"]
   },
   "env": {
     "BASH_DEFAULT_TIMEOUT_MS": "600000"
