@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(mvn clean *)",
+      "Bash(mvn compile *)",
+      "Bash(mvn test *)",
+      "Bash(mvn verify *)",
+      "Bash(mvn package *)",
+      "Bash(mvn dependency:tree *)",
+      "Bash(./mvnw *)",
+      "Bash(java -version)",
+      "Bash(mvn -v)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)",
+      "Bash(git status)"
+    ],
+    "ask": [
+      "Bash(mvn deploy *)",
+      "Bash(mvn install *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(git reset --hard *)",
+      "Bash(rm -rf *)",
+      "Bash(curl * | bash*)",
+      "Bash(curl * | sh*)",
+      "Bash(kubectl delete *)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/credentials*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.jks)",
+      "Read(**/*.p12)",
+      "Read(**/application-local.yml)",
+      "Read(**/application-local.properties)",
+      "Read(~/.m2/settings.xml)",
+      "Read(~/.kube/config)"
+    ]
+  },
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "600000"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"$(date +%Y-%m-%dT%H:%M:%S) Bash: $(jq -r '.tool_input.command' | head -c 300)\" >> /tmp/claude-audit.log"
+          }
+        ]
+      }
+    ]
+  },
+  "companyAnnouncements": [
+    "Run mvn verify before committing",
+    "Never push directly to main — open a PR"
+  ]
+}
